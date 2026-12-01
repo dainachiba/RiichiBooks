@@ -1,169 +1,129 @@
-body {
-    background-color:white;
-    margin:10px 15% 0% 15%;
-    padding:0px;
-    font: 12px/1.2 Verdana, Arial, Helvetica, sans-serif, "Lucida Grande";
+/* Riichi Mahjong Strategy Books — Daina Chiba
+   A personal page, lightly modernised. Warm tile-ivory paper, manzu-red
+   headings (kept from the old stylesheet), a deep table-green accent, and
+   one serif doing most of the work. */
+
+:root{
+  --paper:#F5F1E6; --card:#FCFAF2; --ink:#2A261D; --muted:#6A6456;
+  --rule:#D8D1BE; --rule-soft:#E6E0D0;
+  --red:#AE2E22; --green:#27543F; --amber:#86611D;
+  --shadow:0 1px 2px rgba(42,38,29,.05), 0 10px 26px rgba(42,38,29,.08);
+  --cover-shadow:0 1px 3px rgba(42,38,29,.25), 0 14px 30px rgba(42,38,29,.22);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1A1711; --card:#221E17; --ink:#ECE5D3; --muted:#9A9280;
+  --rule:#3A342A; --rule-soft:#2C271F;
+  --red:#E08466; --green:#93C3A4; --amber:#D2A552;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.4);
+  --cover-shadow:0 1px 3px rgba(0,0,0,.6), 0 14px 30px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --paper:#1A1711; --card:#221E17; --ink:#ECE5D3; --muted:#9A9280;
+  --rule:#3A342A; --rule-soft:#2C271F;
+  --red:#E08466; --green:#93C3A4; --amber:#D2A552;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.4);
+  --cover-shadow:0 1px 3px rgba(0,0,0,.6), 0 14px 30px rgba(0,0,0,.5);
 }
 
-a {
-    color:#002469;
-    text-decoration:none;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Spectral",Palatino,"Palatino Linotype",Georgia,serif;
+  font-size:18px; line-height:1.72; -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-a:link {color:#333;font-weight:bold;}
-a:visited {color:#666; text-decoration:none;font-weight:bold;}
-a:hover {text-decoration:none; color:#CD192A;background-color:transparent;font-weight:bold;}
-a:active {color:blue}
+.page{max-width:50rem;margin:0 auto;padding:0 clamp(1.2rem,5vw,2rem)}
+p{margin:0 0 1rem}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--rule);
+  transition:color .12s,border-color .12s}
+a:hover{color:var(--red);border-bottom-color:currentColor}
 
-/* ---------------------------------------------------------------------------Header */
-#pagetitle {
-	text-align: center;
-	font-size:300%;
-	font: Verdana;
-	margin:0px 0px 10px 0px;
-	padding:0px;
-	font-weight:900;
-	color:#333;
-}
-#pagetitle a:link{text-decoration:none; color:#666;font-weight:900;}
-#pagetitle a:visited{text-decoration:none;color:#666;font-weight:900;}
-#pagetitle a:hover{text-decoration:none;background-color: transparent;font-weight:900;}
+/* ---- masthead: like a book's title page ---- */
+.masthead{padding:clamp(2rem,6vw,3.4rem) 0 1.2rem;border-bottom:2px solid var(--red)}
+.masthead h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:600;line-height:1.15;margin:0;
+  letter-spacing:.005em;color:var(--ink)}
+.masthead h1 .riichi{color:var(--red);font-variant:small-caps;letter-spacing:.03em}
+.masthead .by{margin:.5rem 0 0;color:var(--muted);font-size:1rem;font-style:italic}
+.masthead .by a{color:var(--muted);border-bottom-color:var(--rule)}
+.nav{margin:.9rem 0 0;font-size:.9rem;color:var(--muted)}
+.nav a{color:var(--muted);border-bottom:none;font-style:italic}
+.nav a:hover{color:var(--red)}
+.nav .sep{opacity:.5;margin:0 .45em}
 
-p.author {
-	text-align: right;
-	font-size:70%;
-	font: Verdana;
-	margin:0px 0px 0px 0px;
-	padding:0px 5%;
-	font-weight:900;
-	color:#333;
-}
+/* ---- sections ---- */
+section{padding:clamp(1.8rem,4.5vw,2.8rem) 0;border-bottom:1px solid var(--rule-soft)}
+section:last-of-type{border-bottom:none}
+h2{font-family:"Spectral",Palatino,Georgia,serif;font-weight:600;font-size:clamp(1.35rem,3vw,1.75rem);
+  color:var(--red);margin:0 0 .9rem;line-height:1.25;text-wrap:balance}
+h3{font-family:"Spectral",Palatino,Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--ink);margin:0 0 .3rem}
+.lede{color:var(--muted)}
+.tight p:last-child{margin-bottom:0}
 
+/* ---- Book I: cover floated beside the intro (as in the original) ---- */
+.cover-main{float:right;width:clamp(8rem,30%,11rem);margin:.4rem 0 1rem 1.6rem}
+.cover-main img{display:block;width:100%;border-radius:2px;box-shadow:var(--cover-shadow)}
+@media(max-width:560px){.cover-main{float:none;width:9rem;margin:0 0 1.2rem}}
 
-/* ---------------------------------------------------------------------------Content */
-#content {
-    position:relative; 
-    width:auto;
-    min-width:50%;
-    margin:0% 5% 20px 5%;
-    border:1px solid #777; 
-    background-color:#ddd;
-    padding:0px 10px 10px 20px;
-    line-height:150%;
-}
-#content h1 {
-    color:#444;
-/*    color:#002469;*/
-}
-#content h2 {
-    font-size:130%;
-    color:#CD192A;
+/* ---- download panel: a plain bordered box, kept from the old look ---- */
+.getbox{border:1px solid var(--ink);background:var(--card);border-radius:3px;
+  padding:1rem 1.2rem;margin:1.2rem 0;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+.getbtn{display:inline-block;background:var(--green);color:var(--paper);border:none;
+  font-weight:600;font-size:1.02rem;padding:.5rem 1.1rem;border-radius:3px;border-bottom:none}
+.getbtn:hover{color:var(--paper);background:var(--red);border-bottom:none}
+.getbox .alt{font-size:.95rem}
 
-    /* Added spacing around section headings */
-    margin: 22px 0 12px 0;  /* space before h2, and space between h2 and following text */
-}
-#content h3{
-    /* Added spacing around subsection headings */
-    margin: 18px 0 10px 0;  /* space before h3, and space between h3 and following text */
-}
+/* ---- the shelf: three translation covers standing together ---- */
+.shelf{display:flex;flex-wrap:wrap;gap:1.8rem 2rem;align-items:flex-start;margin:1.4rem 0 .4rem}
+.vol{display:flex;flex-direction:column;gap:.55rem;max-width:12rem}
+.vol a.cov{border-bottom:none;display:block}
+.vol a.cov img{display:block;height:11rem;width:auto;border-radius:2px;box-shadow:var(--cover-shadow);
+  transition:transform .2s}
+.vol a.cov:hover img{transform:translateY(-3px)}
+.vol .cap{font-size:.92rem;line-height:1.4}
+.vol .cap .t{font-weight:600;color:var(--ink)}
+.vol .cap .tr{color:var(--muted);display:block;margin-top:.1rem}
+.vol .cap .get{display:inline-block;margin-top:.25rem;font-size:.9rem}
+.isnew{color:var(--red);font-style:italic;font-size:.9rem}
 
-/* Ensure the first element after a heading has a bit more breathing room */
-#content h2 + p,
-#content h2 + ul,
-#content h2 + ol,
-#content h3 + p,
-#content h3 + ul,
-#content h3 + ol{
-    margin-top: 0.6em;
-}
+/* ---- donations ---- */
+.donate-row{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;justify-content:space-between}
+.donate-row p{max-width:42ch;margin:0}
+.donate-row form{margin:0;flex-shrink:0}
 
-p.booklink {
-  text-align: left;
-	font-size:140%;
-	font: Verdana;
-	margin:0px 0px 0px 0px;
-	padding:5px 3%;
-	font-weight:100;
-	color:#333;
-}
+/* ---- reviews: two columns of plain hanging entries ---- */
+.reviews{columns:2;column-gap:2.2rem;margin:.6rem 0 0;padding:0;list-style:none}
+@media(max-width:560px){.reviews{columns:1}}
+.reviews li{break-inside:avoid;margin:0 0 .55rem;padding-left:1.1rem;position:relative;font-size:.98rem;line-height:1.5}
+.reviews li::before{content:"\2014";position:absolute;left:0;color:var(--amber)}
+.reviews .lang{font-size:.72rem;color:var(--muted);font-style:italic;margin-left:.35rem}
 
+/* ---- source / license ---- */
+ul.plain{margin:.4rem 0 0;padding-left:1.2rem}
+ul.plain li{margin:.35rem 0}
+.aside{border-left:3px solid var(--amber);background:var(--card);padding:.7rem 1rem;margin:1rem 0 0;
+  font-size:.95rem;color:var(--muted);border-radius:0 3px 3px 0}
+.tt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;
+  background:var(--rule-soft);padding:.05em .35em;border-radius:2px}
 
-span.download_count{
-	text-align: right;
-	font-size:85%;
-	font: Verdana;
-	margin:0px 0px 0px 0px;
-	padding:0px 5%;
-	font-weight:500;
-}
+/* LaTeX wordmark (kept from the original stylesheet) */
+.LATEX{white-space:nowrap}
+.LATEX .A{position:relative;top:-0.5ex;left:-0.35em;font-size:85%}
+.LATEX .TEX{position:relative;left:-0.35em}
+.LATEX .E{position:relative;top:0.5ex;left:-0.0417em}
 
+/* ---- updates: dated list with the man-tile version markers ---- */
+.updates{margin:.6rem 0 0;padding:0;list-style:none}
+.updates li{display:flex;gap:.9rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dotted var(--rule);
+  font-size:.96rem}
+.updates li:last-child{border-bottom:none}
+.updates .date{color:var(--muted);white-space:nowrap;min-width:7rem;font-size:.86rem;font-style:italic}
+.updates .ver{display:inline-flex;align-items:baseline;gap:.35rem}
+.updates .ver img{width:1.05rem;height:auto;transform:translateY(.15rem)}
+.updates .new{color:var(--red);font-style:italic}
 
-/* --------------------------------------------------------------------------- Footer */
-#Copyright {
-    position:relative;
-    bottom:10px;
-    left: 10px;
-    clear:both;
-    margin:0% -3% 0px 5%;
-    font-weight:800;
-    color:#222;
-}
-#Copyright address{
-    font:10px/20px verdana, arial, helvetica, sans-serif;
-}
-#Copyright a{text-decoration:none;background-color:transparent;color:black}
-#Copyright a:hover{text-decoration:none;background-color:transparent;color:black}
-#Copyright a:visited{text-decoration:none;background-color:transparent;color:black}
+/* ---- footer ---- */
+footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.86rem;font-style:italic}
+footer a{color:var(--muted)}
 
-/* --------------------------------------------------------------------------- Misc. */
-.quote {
-    margin-left: 20px;
-}
-
-
-/* Display "LaTeX" nicely (hacked from Bernd Beber's webpage) */
-span.TEX {letter-spacing: -0.125em;}
-span.TEX span.E {position:relative;top:0.5ex;left:-0.0417em;}
-a span.TEX span.E {text-decoration: none;}
-span.LATEX span.A{position:relative; top:-0.5ex; left:-0.4em; font-size:85%;}
-span.LATEX span.TEX{position:relative; left: -0.4em;}
-
-.phead {
-  	font: Verdana;font-size:110%;
-    font-weight: bold;
-    margin-right: 20px;
-}
-
-.expln {
-	position:relative;
-	width:auto;
-	margin:10px 20px 10px 20px;
-	border:1px dashed gray; 
-	background-color:#e8e8e8;
-	padding:10px;
-	}
-.codefrag {
-  font-family: "Courier New", Courier, monospace;
-}
-
-.codefrag2 {
-  font-family: "Courier New", Courier, monospace;
-  background-color:#eee;
-}
-
-table {
-    font-size:100%;
-    margin:12px 3px 10px;
-    padding:0px;
-    background:transparent;
-    border:1px solid transparent;
-    line-height:150%;
-}
-
-table td {
-    vertical-align:top;
-}
-
-table td.main {
-    padding:12px 30px 0 30px;
-    width:100%;
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
